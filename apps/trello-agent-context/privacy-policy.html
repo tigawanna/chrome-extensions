@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Trello Agent Context</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+        h1, h2 { color: #333; }
+        .last-updated { color: #666; font-style: italic; }
+        .important { background: #f9f9f9; padding: 15px; border-left: 4px solid #007bff; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>Privacy Policy for Trello Agent Context</h1>
+    <p class="last-updated">Last updated: March 24, 2026</p>
+
+    <div class="important">
+        <strong>Summary:</strong> Trello Agent Context does not send your Trello data, captured traffic, or exports to servers operated by the extension authors. Processing happens in your browser. Optional features may store settings on your device or repeat network requests you explicitly choose, as described below.
+    </div>
+
+    <h2>1. What this extension is</h2>
+    <p>Trello Agent Context is a Chromium extension that adds a <strong>Chrome DevTools</strong> panel. When DevTools is open on a tab, the extension observes that tab&rsquo;s network activity (via DevTools APIs), keeps responses whose URLs match an allowlist of Trello-related hosts, parses them locally, and helps you view and copy structured card information as Markdown or JSON. It is intended for people who already use Trello in the browser with their normal login.</p>
+
+    <h2>2. Data the extension authors do not collect</h2>
+    <p>The publishers of this extension do <strong>not</strong> operate a backend for this tool and do <strong>not</strong> receive:</p>
+    <ul>
+        <li>Your Trello card content, board data, or exports</li>
+        <li>Analytics, crash reports, or usage telemetry from the extension</li>
+        <li>Your passwords or session tokens sent to us</li>
+    </ul>
+    <p>There is no account sign-up for the extension and no remote &ldquo;phone home&rdquo; for captured data.</p>
+
+    <h2>3. What happens on your device</h2>
+    <ul>
+        <li><strong>Network capture:</strong> Matching request and response data are processed in memory inside the DevTools panel while you use it. Retention limits you configure in the panel apply to that local capture (older entries may be discarded).</li>
+        <li><strong>Settings:</strong> Preferences such as theme, retention limits, and related options are stored locally in your browser (for example via IndexedDB and local storage APIs exposed to extension pages).</li>
+        <li><strong>Clipboard:</strong> When you use copy or export actions, the browser places content on your clipboard or in a download flow you control. That is standard browser behavior and is not sent to the extension authors.</li>
+    </ul>
+
+    <h2>4. Optional request replay</h2>
+    <p>If you use a feature that re-runs a captured HTTP request, the extension&rsquo;s background context may issue a <code>fetch</code> to the Trello URL you selected (only <code>trello.com</code> and <code>*.trello.com</code>, including <code>api.trello.com</code>). That uses your browser&rsquo;s normal rules for that origin (such as cookies where the browser allows). Those requests are between <strong>your browser and Trello</strong>, not to servers run by the extension authors.</p>
+
+    <h2>5. Permissions (as declared in the extension manifest)</h2>
+    <ul>
+        <li><strong>DevTools page:</strong> Registers the &ldquo;Trello Agent Context&rdquo; panel next to other DevTools tools.</li>
+        <li><strong>Host permissions (<code>trello.com</code> and <code>*.trello.com</code>):</strong> Declared so the background script can perform the optional replay <code>fetch</code> only to those Trello origins, matching the same hosts the extension uses for capture. The extension does not use this to upload captured data to the authors.</li>
+        <li><strong>Background service worker:</strong> Handles extension messaging needed for optional replay and standard extension lifecycle events.</li>
+    </ul>
+
+    <h2>6. Third-party services you already use</h2>
+    <p>When you load Trello in a tab, <strong>Trello and Atlassian</strong> (and their infrastructure) handle authentication and API responses under their own terms and privacy policies. This extension only reads responses the page flow already triggered, and does not replace or bypass Trello&rsquo;s own controls.</p>
+
+    <h2>7. Children&rsquo;s privacy</h2>
+    <p>The extension is not directed at children. It does not knowingly collect personal information for the authors. Parents and organizations remain responsible for how minors use Trello and the browser.</p>
+
+    <h2>8. Changes</h2>
+    <p>This policy may be updated when behavior or permissions change. The &ldquo;Last updated&rdquo; date at the top will be revised accordingly.</p>
+
+    <h2>9. Contact</h2>
+    <p>Questions about this policy or the extension: use the repository or support channel distributed with the extension, or email <a href="mailto:denniskinuthiawaweru@gmail.com">denniskinuthiawaweru@gmail.com</a>.</p>
+</body>
+</html>

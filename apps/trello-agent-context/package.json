@@ -1,0 +1,36 @@
+{
+  "name": "trello-agent-context",
+  "version": "1.0.1",
+  "private": true,
+  "description": "DevTools extension: capture Trello card data from network traffic (title, description, checklists, attachments) and export copy-ready Markdown or JSON.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:prod": "NODE_ENV=production pnpm build",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/db": "workspace:*",
+    "@repo/libs": "workspace:*",
+    "@repo/ui": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "lucide-react": "catalog:",
+    "next-themes": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "webextension-polyfill": "catalog:"
+  },
+  "devDependencies": {
+    "@repo/extension-kit": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/chrome": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@types/webextension-polyfill": "catalog:",
+    "tailwindcss": "catalog:",
+    "tw-animate-css": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

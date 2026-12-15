@@ -1,0 +1,3 @@
+// Injected file entry: starts the picker in the mode the background set on
+// `window` before injecting.
+import "@repo/picker/embed";

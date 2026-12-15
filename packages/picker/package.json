@@ -1,0 +1,24 @@
+{
+  "name": "@repo/picker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework-free element picker: verified-unique CSS selectors, multi-select, computed-style context.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./dev": "./src/dev.ts",
+    "./embed": "./src/embed.ts",
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/libs": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/chrome": "catalog:",
+    "typescript": "catalog:"
+  }
+}

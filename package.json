@@ -1,0 +1,26 @@
+{
+  "name": "chrome-extensions",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "vp lint --deny-warnings . && node scripts/check-package-boundaries.mjs",
+    "lint:fix": "vp lint --fix .",
+    "format": "vp fmt .",
+    "format:fix": "vp fmt .",
+    "check-types": "turbo run check-types",
+    "test": "turbo run test",
+    "quality": "turbo run //#lint //#format",
+    "quality:fix": "turbo run //#lint:fix //#format:fix",
+    "prepare": "vp config"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.10",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "packageManager": "pnpm@10.27.0"
+}

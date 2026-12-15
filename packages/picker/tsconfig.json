@@ -1,0 +1,12 @@
+{
+  "extends": "@repo/typescript-config/base.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["chrome"],
+    "paths": {
+      "@repo/libs": ["../libs/src/index.ts"],
+      "@repo/libs/*": ["../libs/src/*"]
+    }
+  },
+  "include": ["src"]
+}

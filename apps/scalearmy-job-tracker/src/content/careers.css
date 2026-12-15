@@ -1,0 +1,88 @@
+.sajt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.sajt-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.sajt-pill--new {
+  background: #16a34a;
+  color: #fff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sajt-pill--fresh {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #14532d;
+}
+
+.sajt-pill--recent {
+  background: #f5f5f4;
+  border-color: #d6d3d1;
+  color: #44403c;
+}
+
+.sajt-pill--old {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #78350f;
+}
+
+.sajt-pill--seen {
+  background: rgba(0, 100, 81, 0.08);
+  border-color: rgba(0, 100, 81, 0.25);
+  color: #006451;
+}
+
+.sajt-pill--action {
+  border-color: rgba(0, 100, 81, 0.45);
+  border-style: dashed;
+  color: #006451;
+  cursor: pointer;
+}
+
+.sajt-pill--action:hover,
+.sajt-pill--action:focus-visible {
+  background: #006451;
+  border-style: solid;
+  color: #fff;
+  outline: none;
+}
+
+.sajt-pill--applied {
+  background: #006451;
+  color: #fff;
+  cursor: pointer;
+}
+
+.sajt-pill--applied:hover,
+.sajt-pill--applied:focus-visible {
+  background: #004d3e;
+  outline: none;
+}
+
+.sa-careers-board__job.sajt-new {
+  box-shadow: inset 4px 0 0 #16a34a;
+}
+
+.sa-careers-board__job.sajt-applied {
+  opacity: 0.55;
+}
+
+.sa-careers-board__job.sajt-applied:hover {
+  opacity: 1;
+}

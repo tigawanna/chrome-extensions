@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Scale Army Job Tracker",
+  "icons": {
+    "16": "icon/16.png",
+    "32": "icon/32.png",
+    "48": "icon/48.png",
+    "128": "icon/128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "Scale Army Job Tracker"
+  },
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://careers.scalearmy.com/careers*"],
+      "js": ["src/content/careers.ts"],
+      "css": ["src/content/careers.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
