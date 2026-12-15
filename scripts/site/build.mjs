@@ -3,9 +3,10 @@
 // Run with `node scripts/site/build.mjs` (also used by the Pages workflow).
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { copyCreditBundle } from "./credit.mjs";
 import { EXTENSIONS_MARKER, collectExtensions, renderCard } from "./extensions.mjs";
+import { preparePrivacyPage } from "./privacy-page.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const APPS = join(ROOT, "apps");
@@ -27,7 +28,7 @@ function copySiteAssets() {
   }
 }
 
-async function buildSite() {
+export async function buildSite() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
 
@@ -44,7 +45,8 @@ async function buildSite() {
   for (const extension of extensions) {
     const targetDir = join(OUT, "apps", extension.id);
     mkdirSync(targetDir, { recursive: true });
-    copyFileSync(extension.privacyFile, join(targetDir, "privacy.html"));
+    const html = readFileSync(extension.privacyFile, "utf8");
+    writeFileSync(join(targetDir, "privacy.html"), preparePrivacyPage({ html }));
   }
 
   copySiteAssets();
@@ -56,4 +58,6 @@ async function buildSite() {
   }
 }
 
-await buildSite();
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+
+if (isMain) await buildSite();

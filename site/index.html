@@ -9,21 +9,39 @@
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #f7f7f5;
-        --card: #ffffff;
-        --text: #1c1c1a;
-        --muted: #5f5f5a;
-        --border: #e3e3de;
-        --accent: #2563eb;
+        --bg: #f4ecd8;
+        --card: #fbf7e9;
+        --text: #1b1d14;
+        --muted-ink: #5f6650;
+        --border: rgba(27, 29, 20, 0.12);
+        --accent: #4c5a35;
+        --accent-soft: rgba(76, 90, 53, 0.1);
+        --shadow: 0 10px 30px rgba(27, 29, 20, 0.08);
+        /* Shared with @tigawanna/credit */
+        --primary: #4c5a35;
+        --primary-foreground: #fbf7e9;
+        --foreground: #1b1d14;
+        --card-foreground: #1b1d14;
+        --muted: #ece4cf;
+        --muted-foreground: #5f6650;
+        --radius: 14px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #151514;
-          --card: #1f1f1d;
-          --text: #f2f2ef;
-          --muted: #a3a39c;
-          --border: #30302d;
-          --accent: #7aa7ff;
+          --bg: #1a1a15;
+          --card: #1f231b;
+          --text: #f6efd7;
+          --muted-ink: #b7bfa6;
+          --border: rgba(246, 239, 215, 0.12);
+          --accent: #d8deca;
+          --accent-soft: rgba(197, 204, 180, 0.12);
+          --shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+          --primary: #c5ccb4;
+          --primary-foreground: #1b1d14;
+          --foreground: #f6efd7;
+          --card-foreground: #f6efd7;
+          --muted: #2b3125;
+          --muted-foreground: #b7bfa6;
         }
       }
       * {
@@ -31,8 +49,14 @@
       }
       body {
         margin: 0;
-        padding: 48px 20px 64px;
-        background: var(--bg);
+        padding: 56px 20px 72px;
+        background:
+          radial-gradient(
+            circle at 15% -10%,
+            var(--accent-soft),
+            transparent 45%
+          ),
+          var(--bg);
         color: var(--text);
         font-family:
           ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
@@ -43,70 +67,101 @@
         max-width: 760px;
         margin: 0 auto;
       }
-      header {
-        margin-bottom: 32px;
+      .hero {
+        margin-bottom: 34px;
       }
-      h1 {
-        margin: 0 0 8px;
-        font-size: clamp(1.75rem, 4vw, 2.25rem);
-        letter-spacing: -0.02em;
+      .hero h1 {
+        margin: 0 0 10px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 5vw, 2.75rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
       }
-      header p {
+      .hero p {
         margin: 0;
-        color: var(--muted);
+        color: var(--muted-ink);
       }
-      ul {
+      .extensions {
         display: grid;
-        gap: 14px;
+        gap: 16px;
         margin: 0;
         padding: 0;
         list-style: none;
       }
-      li {
-        padding: 18px 20px;
+      .extensions li {
+        padding: 22px 24px;
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        transition:
+          border-color 160ms ease,
+          box-shadow 160ms ease;
       }
-      h2 {
-        margin: 0 0 6px;
-        font-size: 1.1rem;
+      .extensions li:hover {
+        border-color: var(--accent);
+        box-shadow:
+          0 0 0 3px var(--accent-soft),
+          var(--shadow);
       }
-      li p {
-        margin: 0 0 10px;
-        color: var(--muted);
+      .extensions h2 {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+        letter-spacing: -0.01em;
+      }
+      .extensions li p {
+        margin: 0 0 14px;
+        color: var(--muted-ink);
         font-size: 0.95rem;
       }
-      a {
+      .source-link,
+      .extensions a {
         color: var(--accent);
         font-weight: 600;
         text-decoration: none;
       }
-      a:hover {
+      .source-link:hover,
+      .extensions a:hover {
         text-decoration: underline;
       }
+      .extensions li a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        background: var(--accent-soft);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        transition: border-color 160ms ease;
+      }
+      .extensions li a:hover {
+        border-color: var(--accent);
+        text-decoration: none;
+      }
       footer {
-        margin-top: 36px;
-        color: var(--muted);
+        margin-top: 40px;
+        color: var(--muted-ink);
         font-size: 0.85rem;
       }
       .credit {
-        margin-top: 16px;
+        margin-top: 18px;
       }
     </style>
   </head>
   <body>
     <main>
-      <header>
+      <header class="hero">
         <h1>Chrome Extensions by Tigawanna</h1>
         <p>Privacy policies for my published Chrome extensions.</p>
       </header>
-      <ul>
+      <ul class="extensions">
         {{extensions}}
       </ul>
       <footer>
         Source on
-        <a href="https://github.com/tigawanna/chrome-extensions"
+        <a class="source-link" href="https://github.com/tigawanna/chrome-extensions"
           >GitHub</a
         >.
         <div class="credit">

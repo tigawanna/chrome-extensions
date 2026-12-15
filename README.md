@@ -31,15 +31,16 @@ Load an extension from `apps/<app>/dist` via `chrome://extensions` -> Developer 
 
 ## Commands
 
-| Command            | What it does                                       |
-| ------------------ | -------------------------------------------------- |
-| `pnpm build`       | Build every extension (`turbo run build`)          |
-| `pnpm dev`         | Run every extension's Vite dev server              |
-| `pnpm check-types` | `tsc --noEmit` in every app and package            |
-| `pnpm lint`        | `vp lint --deny-warnings` + package boundary check |
-| `pnpm format`      | `vp fmt`                                           |
-| `pnpm quality`     | lint + format through turbo                        |
-| `pnpm site:build`  | Build the GitHub Pages site into `_site/`          |
+| Command             | What it does                                       |
+| ------------------- | -------------------------------------------------- |
+| `pnpm build`        | Build every extension (`turbo run build`)          |
+| `pnpm dev`          | Run every extension's Vite dev server              |
+| `pnpm check-types`  | `tsc --noEmit` in every app and package            |
+| `pnpm lint`         | `vp lint --deny-warnings` + package boundary check |
+| `pnpm format`       | `vp fmt`                                           |
+| `pnpm quality`      | lint + format through turbo                        |
+| `pnpm site:build`   | Build the GitHub Pages site into `_site/`          |
+| `pnpm site:preview` | Preview the site locally with live reload          |
 
 Tooling: pnpm workspaces with a version catalog, Turborepo, Vite+, TypeScript.
 
@@ -48,6 +49,8 @@ Each app's `vite.config.ts` is one call to `createExtensionConfig()` from `@repo
 ## Privacy pages (GitHub Pages)
 
 `pnpm site:build` builds `_site/` from the root `site/` hub template plus every `apps/<app>/privacy-policy.html` (or `privacy.html`). The Pages workflow deploys it on pushes to `master`.
+
+To iterate on design locally before pushing, run `pnpm site:preview` and open `http://127.0.0.1:4173` (override with `PORT=4000 pnpm site:preview`). It rebuilds and reloads automatically when `site/`, `scripts/site/`, or an app's privacy page changes.
 
 - Hub: `https://tigawanna.github.io/chrome-extensions/`
 - Per extension: `https://tigawanna.github.io/chrome-extensions/apps/<app>/privacy.html`

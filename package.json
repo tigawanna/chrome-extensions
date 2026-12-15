@@ -11,6 +11,7 @@
     "check-types": "turbo run check-types",
     "test": "turbo run test",
     "site:build": "node scripts/site/build.mjs",
+    "site:preview": "node scripts/site/serve.mjs",
     "quality": "turbo run //#lint //#format",
     "quality:fix": "turbo run //#lint:fix //#format:fix",
     "prepare": "vp config"
