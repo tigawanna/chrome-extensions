@@ -145,6 +145,13 @@
         color: var(--muted-ink);
         font-size: 0.85rem;
       }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+      }
       .credit {
         margin-top: 18px;
       }
@@ -160,10 +167,19 @@
         {{extensions}}
       </ul>
       <footer>
-        Source on
-        <a class="source-link" href="https://github.com/tigawanna/chrome-extensions"
-          >GitHub</a
-        >.
+        <p class="footer-links">
+          <a class="source-link" href="https://github.com/tigawanna/chrome-extensions"
+            >Source on GitHub</a
+          >
+          <span aria-hidden="true">·</span>
+          <a
+            class="source-link"
+            href="https://github.com/tigawanna/chrome-extensions/issues/new"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Report an issue</a
+          >
+        </p>
         <div class="credit">
           <tigawanna-credit
             position="inline"
