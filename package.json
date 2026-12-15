@@ -10,11 +10,13 @@
     "format:fix": "vp fmt .",
     "check-types": "turbo run check-types",
     "test": "turbo run test",
+    "site:build": "node scripts/site/build.mjs",
     "quality": "turbo run //#lint //#format",
     "quality:fix": "turbo run //#lint:fix //#format:fix",
     "prepare": "vp config"
   },
   "devDependencies": {
+    "@tigawanna/credit": "0.1.4",
     "turbo": "^2.11.10",
     "typescript": "catalog:",
     "vite-plus": "catalog:"

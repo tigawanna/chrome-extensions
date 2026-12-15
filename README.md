@@ -39,7 +39,17 @@ Load an extension from `apps/<app>/dist` via `chrome://extensions` -> Developer 
 | `pnpm lint`        | `vp lint --deny-warnings` + package boundary check |
 | `pnpm format`      | `vp fmt`                                           |
 | `pnpm quality`     | lint + format through turbo                        |
+| `pnpm site:build`  | Build the GitHub Pages site into `_site/`          |
 
 Tooling: pnpm workspaces with a version catalog, Turborepo, Vite+, TypeScript.
 
 Each app's `vite.config.ts` is one call to `createExtensionConfig()` from `@repo/extension-kit/vite`; the manifest is `src/manifest.json` merged with `package.json` name/description/version.
+
+## Privacy pages (GitHub Pages)
+
+`pnpm site:build` builds `_site/` from the root `site/` hub template plus every `apps/<app>/privacy-policy.html` (or `privacy.html`). The Pages workflow deploys it on pushes to `master`.
+
+- Hub: `https://tigawanna.github.io/chrome-extensions/`
+- Per extension: `https://tigawanna.github.io/chrome-extensions/apps/<app>/privacy.html`
+
+To add a new extension, drop its privacy page at `apps/<app>/privacy-policy.html`; the hub card and nested page are picked up automatically. Optional hub copy overrides live in `site/extensions.json` (falls back to the package description). Use the nested URL in the Chrome Web Store listing. The hub also bundles `@tigawanna/credit` for the footer badge.

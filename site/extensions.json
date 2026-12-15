@@ -1,0 +1,11 @@
+{
+  "chrome-requests-visualizer": {
+    "description": "A DevTools panel that captures XHR and fetch calls, flags N+1 query patterns, replays requests, and decodes JWTs — all locally in your browser."
+  },
+  "selector-x-ray": {
+    "description": "Click any element to copy its unique CSS selector. Built for feeding precise UI context to AI coding agents, with no host permissions and no network calls."
+  },
+  "trello-agent-context": {
+    "description": "Capture Trello card data from DevTools network traffic — title, description, checklists and attachments — and export it as clean Markdown or JSON."
+  }
+}
