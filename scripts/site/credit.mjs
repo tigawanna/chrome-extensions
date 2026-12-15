@@ -1,18 +1,34 @@
-import { copyFileSync, mkdirSync, readdirSync } from "node:fs";
+import { copyFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
+import { build } from "vite";
 
 const require = createRequire(import.meta.url);
 
-/** Copies the framework-free @tigawanna/credit bundle into _site/assets/credit. */
-export function copyCreditBundle({ outDir }) {
+/**
+ * Bundles @tigawanna/credit's framework-free custom element (and its StyleX
+ * runtime) into a single browser-ready file, plus the published stylesheet.
+ */
+export async function copyCreditBundle({ outDir }) {
   const packageFile = require.resolve("@tigawanna/credit/package.json");
-  const distDir = join(dirname(packageFile), "dist");
+  const packageDir = dirname(packageFile);
   const targetDir = join(outDir, "assets", "credit");
   mkdirSync(targetDir, { recursive: true });
-  for (const file of readdirSync(distDir)) {
-    if (file.endsWith(".mjs") || file === "styles.css") {
-      copyFileSync(join(distDir, file), join(targetDir, file));
-    }
-  }
+
+  await build({
+    configFile: false,
+    logLevel: "warn",
+    root: packageDir,
+    build: {
+      emptyOutDir: false,
+      outDir: targetDir,
+      lib: {
+        entry: join(packageDir, "dist", "element.mjs"),
+        formats: ["es"],
+        fileName: () => "element.js",
+      },
+    },
+  });
+
+  copyFileSync(join(packageDir, "dist", "styles.css"), join(targetDir, "styles.css"));
 }

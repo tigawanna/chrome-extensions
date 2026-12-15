@@ -19,6 +19,7 @@
     "@tigawanna/credit": "0.1.4",
     "turbo": "^2.11.10",
     "typescript": "catalog:",
+    "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "engines": {

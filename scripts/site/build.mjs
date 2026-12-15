@@ -27,7 +27,7 @@ function copySiteAssets() {
   }
 }
 
-function buildSite() {
+async function buildSite() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
 
@@ -48,7 +48,7 @@ function buildSite() {
   }
 
   copySiteAssets();
-  copyCreditBundle({ outDir: OUT });
+  await copyCreditBundle({ outDir: OUT });
 
   console.log(`Built ${extensions.length} privacy page(s) into _site/`);
   for (const extension of extensions) {
@@ -56,4 +56,4 @@ function buildSite() {
   }
 }
 
-buildSite();
+await buildSite();
