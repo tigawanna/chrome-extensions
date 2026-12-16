@@ -14,7 +14,7 @@ apps/
 packages/
   ui/                           @repo/ui - shadcn/ui components, theme provider
   libs/                         @repo/libs - request types, JWT/URL/format helpers, chrome.storage, hooks
-  picker/                       @repo/picker - element picker (selectors, multi-select); embeddable in webviews
+  picker/                       @tigawanna/picker - element picker (selectors, multi-select); embeddable in webviews
   db/                           @repo/db - Dexie settings + TanStack DB request store
   extension-kit/                @repo/extension-kit - shared Vite config for extension builds
   typescript-config/            @repo/typescript-config - base tsconfigs

@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "@repo/libs": "workspace:*",
-    "@repo/picker": "workspace:*",
     "@repo/ui": "workspace:*",
+    "@tigawanna/picker": "workspace:*",
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"

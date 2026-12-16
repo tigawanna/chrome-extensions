@@ -58,11 +58,11 @@ assign one at `chrome://extensions/shortcuts` (the popup links there).
 
 ## Architecture
 
-The extension is thin; the picker is `@repo/picker` in this monorepo:
+The extension is thin; the picker is `@tigawanna/picker` in this monorepo:
 
 - `src/background.ts` - service worker: shortcut/command handling, injects
   `picker.js` into the active tab via `chrome.scripting`.
-- `src/picker-entry.ts` - injected entry (`import "@repo/picker/embed"`).
+- `src/picker-entry.ts` - injected entry (`import "@tigawanna/picker/embed"`).
 - `src/popup/` - settings and history UI (`@repo/ui` components).
 - `packages/picker/` - the selector engine, overlay, output formatting,
   multi-select state machine and storage adapter (works in any page, falls back

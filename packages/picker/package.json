@@ -1,24 +1,76 @@
 {
-  "name": "@repo/picker",
+  "name": "@tigawanna/picker",
   "version": "0.1.0",
-  "private": true,
   "description": "Framework-free element picker: verified-unique CSS selectors, multi-select, computed-style context.",
+  "keywords": [
+    "chrome-extension",
+    "css-selector",
+    "devtools",
+    "dom",
+    "element-picker",
+    "inspector",
+    "wails",
+    "webview"
+  ],
+  "bugs": {
+    "url": "https://github.com/tigawanna/chrome-extensions/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tigawanna/chrome-extensions.git",
+    "directory": "packages/picker"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
   "type": "module",
+  "sideEffects": [
+    "./src/embed.ts",
+    "./dist/embed.js"
+  ],
+  "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
     "./dev": "./src/dev.ts",
     "./embed": "./src/embed.ts",
-    "./*": "./src/*"
+    "./output": "./src/output.ts",
+    "./picker": "./src/picker.ts",
+    "./selector": "./src/selector.ts",
+    "./storage": "./src/storage.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": "./dist/index.js",
+      "./dev": "./dist/dev.js",
+      "./embed": "./dist/embed.js",
+      "./output": "./dist/output.js",
+      "./picker": "./dist/picker.js",
+      "./selector": "./dist/selector.js",
+      "./storage": "./dist/storage.js",
+      "./package.json": "./package.json"
+    },
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "check-types": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@repo/libs": "workspace:*"
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "check-types": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
   },
   "devDependencies": {
+    "@repo/libs": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/chrome": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

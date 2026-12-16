@@ -1,4 +1,4 @@
-import type { PickMode } from "@repo/picker";
+import type { PickMode } from "@tigawanna/picker";
 import { START_PICKING } from "./lib/messages";
 
 const PICKER_FILE = "picker.js";

@@ -8,8 +8,8 @@
       "@repo/extension-kit/*": ["../../packages/extension-kit/src/*"],
       "@repo/libs": ["../../packages/libs/src/index.ts"],
       "@repo/libs/*": ["../../packages/libs/src/*"],
-      "@repo/picker": ["../../packages/picker/src/index.ts"],
-      "@repo/picker/*": ["../../packages/picker/src/*"],
+      "@tigawanna/picker": ["../../packages/picker/src/index.ts"],
+      "@tigawanna/picker/*": ["../../packages/picker/src/*"],
       "@repo/ui/*": ["../../packages/ui/src/*"]
     }
   },

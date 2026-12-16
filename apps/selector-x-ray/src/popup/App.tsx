@@ -21,8 +21,8 @@ import {
   onFormatChange,
   onHistoryChange,
   setFormat,
-} from "@repo/picker";
-import type { OutputFormat, PickMode, PickRecord } from "@repo/picker";
+} from "@tigawanna/picker";
+import type { OutputFormat, PickMode, PickRecord } from "@tigawanna/picker";
 import { START_PICKING } from "../lib/messages";
 
 const FORMATS: { value: OutputFormat; label: string; hint: string }[] = [

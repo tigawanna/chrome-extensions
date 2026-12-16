@@ -1,4 +1,4 @@
-# @repo/picker
+# @tigawanna/picker
 
 The element picker behind Selector X-Ray: hover-highlight, keyboard navigation,
 verified-unique CSS selectors, multi-select, and agent-ready context output.
@@ -18,27 +18,28 @@ src/
 
 ## Setup in Vite
 
-Vite is the primary target: this package ships TypeScript source with ESM
-exports, and Vite transpiles it directly - no build step, no CSS import, no
-`vite.config.ts` changes.
+Vite is the primary target: in this workspace the package ships TypeScript
+source with ESM exports, and Vite transpiles it directly - no build step, no CSS
+import, no `vite.config.ts` changes. The npm tarball ships the built `dist/`
+instead, which Vite consumes the same way.
 
 ### 1. Add the dependency
 
 ```jsonc
 // inside this monorepo
-"dependencies": { "@repo/picker": "workspace:*" }
+"dependencies": { "@tigawanna/picker": "workspace:*" }
 
 // a project on the same machine, outside the workspace
-"dependencies": { "@repo/picker": "link:../../chrome-extensions/packages/picker" }
+"dependencies": { "@tigawanna/picker": "link:../../chrome-extensions/packages/picker" }
 
 // once published to npm instead
-pnpm add @repo/picker
+pnpm add @tigawanna/picker
 ```
 
 ### 2. Start the picker
 
 ```ts
-import { startPicker } from "@repo/picker";
+import { startPicker } from "@tigawanna/picker";
 
 const handle = startPicker({ mode: "multi", format: "context" });
 handle?.stop(); // copies the multi selection (or cancels a single pick)
@@ -53,7 +54,7 @@ and `Esc`/again to exit:
 ```ts
 // src/main.tsx - dev only, dead-code eliminated from production builds
 if (import.meta.env.DEV) {
-  void import("@repo/picker/dev").then(({ installPickerHotkeys }) => {
+  void import("@tigawanna/picker/dev").then(({ installPickerHotkeys }) => {
     installPickerHotkeys();
   });
 }
@@ -66,7 +67,7 @@ if (import.meta.env.DEV) {
   stylesheet.
 - **React is only a peer for the hooks.** The index re-exports `use-mobile`,
   `use-theme` and `use-debounce`; if you want a React-free graph import the
-  subpath instead: `import { startPicker } from "@repo/picker/picker"`.
+  subpath instead: `import { startPicker } from "@tigawanna/picker/picker"`.
 - **HMR works** - it is plain ESM with no side effects on import (only
   `embed.ts` starts anything, and you opt into that explicitly).
 - **`?url` for a zero-dependency drop-in.** Build the IIFE
@@ -102,8 +103,16 @@ webview, Electron, or a plain page.
 
 ## Publishing
 
-The package is `private` today and consumed through the pnpm workspace. To
-publish: rename it to a public name (e.g. `selector-x-ray-picker` - the
-extension app already owns `selector-x-ray`), drop `"private": true`, add a
-`build` that emits JS + `.d.ts`, and `npm publish`. The extension and any Wails
-app can then depend on the registry version instead of `workspace:*`.
+The package publishes as `@tigawanna/picker`. `pnpm build` (`vp pack`) emits ESM
+plus `.d.ts` into `dist/`. Inside the workspace `exports` points at `src/`, so
+apps keep HMR and type-check against source; `publishConfig` points the published
+package at `dist/`. Publish with `pnpm publish`, which applies `publishConfig`
+(`npm publish` would ship the source exports):
+
+```sh
+pnpm --filter @tigawanna/picker build
+pnpm --filter @tigawanna/picker publish
+```
+
+The extension and any Wails app can then depend on the registry version instead
+of `workspace:*`.

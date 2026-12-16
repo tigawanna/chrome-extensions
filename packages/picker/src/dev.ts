@@ -4,15 +4,14 @@
  * ## Install
  *
  * ```
- * pnpm add @repo/picker        # inside this monorepo
- * pnpm add <published-name>    # once it is on npm
+ * pnpm add @tigawanna/picker    # inside this monorepo, or from npm
  * ```
  *
  * ## Wire it into the frontend entry (e.g. `src/main.tsx`)
  *
  * ```ts
  * if (import.meta.env.DEV) {
- *   void import("@repo/picker/dev").then(({ installPickerHotkeys }) => {
+ *   void import("@tigawanna/picker/dev").then(({ installPickerHotkeys }) => {
  *     installPickerHotkeys();
  *   });
  * }
