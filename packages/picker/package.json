@@ -1,6 +1,6 @@
 {
   "name": "@tigawanna/picker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-free element picker: verified-unique CSS selectors, multi-select, computed-style context.",
   "keywords": [
     "chrome-extension",
@@ -28,32 +28,38 @@
   ],
   "type": "module",
   "sideEffects": [
-    "./src/embed.ts",
     "./dist/embed.js"
   ],
-  "types": "./src/index.ts",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./dev": "./src/dev.ts",
-    "./embed": "./src/embed.ts",
-    "./output": "./src/output.ts",
-    "./picker": "./src/picker.ts",
-    "./selector": "./src/selector.ts",
-    "./storage": "./src/storage.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./dev": {
+      "types": "./dist/dev.d.ts",
+      "default": "./dist/dev.js"
+    },
+    "./embed": "./dist/embed.js",
+    "./output": {
+      "types": "./dist/output.d.ts",
+      "default": "./dist/output.js"
+    },
+    "./picker": {
+      "types": "./dist/picker.d.ts",
+      "default": "./dist/picker.js"
+    },
+    "./selector": {
+      "types": "./dist/selector.d.ts",
+      "default": "./dist/selector.js"
+    },
+    "./storage": {
+      "types": "./dist/storage.d.ts",
+      "default": "./dist/storage.js"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
-    "types": "./dist/index.d.ts",
-    "exports": {
-      ".": "./dist/index.js",
-      "./dev": "./dist/dev.js",
-      "./embed": "./dist/embed.js",
-      "./output": "./dist/output.js",
-      "./picker": "./dist/picker.js",
-      "./selector": "./dist/selector.js",
-      "./storage": "./dist/storage.js",
-      "./package.json": "./package.json"
-    },
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },

@@ -5,8 +5,8 @@
   "description": "Copy any element's unique CSS selector for your AI agent. No host permissions, no network.",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/build-picker.mjs && vite",
-    "build": "tsc && vite build && node scripts/build-picker.mjs",
+    "dev": "pnpm --filter @tigawanna/picker build && node scripts/build-picker.mjs && vite",
+    "build": "pnpm --filter @tigawanna/picker build && tsc && vite build && node scripts/build-picker.mjs",
     "build:prod": "NODE_ENV=production pnpm build",
     "check-types": "tsc --noEmit"
   },

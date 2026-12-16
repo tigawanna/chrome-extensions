@@ -18,6 +18,5 @@ export default defineConfig({
     outDir: "dist",
     sourcemap: true,
     tsconfig: "./tsconfig.json",
-    exports: { devExports: true },
   },
 });

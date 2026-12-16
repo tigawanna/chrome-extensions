@@ -18,10 +18,10 @@ src/
 
 ## Setup in Vite
 
-Vite is the primary target: in this workspace the package ships TypeScript
-source with ESM exports, and Vite transpiles it directly - no build step, no CSS
-import, no `vite.config.ts` changes. The npm tarball ships the built `dist/`
-instead, which Vite consumes the same way.
+Vite is the primary target: the package ships ESM plus `.d.ts` from `dist/`,
+and Vite consumes it directly - no CSS import, no `vite.config.ts` changes.
+In this monorepo run `pnpm --filter @tigawanna/picker build` first; the
+`selector-x-ray` dev and build scripts already do it for you.
 
 ### 1. Add the dependency
 
@@ -104,10 +104,8 @@ webview, Electron, or a plain page.
 ## Publishing
 
 The package publishes as `@tigawanna/picker`. `pnpm build` (`vp pack`) emits ESM
-plus `.d.ts` into `dist/`. Inside the workspace `exports` points at `src/`, so
-apps keep HMR and type-check against source; `publishConfig` points the published
-package at `dist/`. Publish with `pnpm publish`, which applies `publishConfig`
-(`npm publish` would ship the source exports):
+plus `.d.ts` into `dist/`, and `exports` points at `dist/`, so any publish tool
+ships a working package:
 
 ```sh
 pnpm --filter @tigawanna/picker build
